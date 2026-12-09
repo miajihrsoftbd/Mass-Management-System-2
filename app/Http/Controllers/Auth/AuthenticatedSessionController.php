@@ -45,7 +45,9 @@ class AuthenticatedSessionController extends Controller
         }
 
         RateLimiter::clear($throttleKey);
+        abort_if($user->status !== 'active', 403, 'This account is inactive.');
         Auth::login($user, $request->boolean('remember'));
+        $user->forceFill(['last_login_at' => now()])->save();
         $request->session()->regenerate();
 
         return redirect()->intended(route('dashboard'));

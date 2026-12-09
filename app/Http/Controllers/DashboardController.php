@@ -17,6 +17,9 @@ class DashboardController extends Controller
 {
     public function index()
     {
+        if (auth()->user()->isMember() && auth()->user()->member_id) {
+            return redirect()->route('member-dashboard');
+        }
         $runningMonth = MessMonth::with('manager')->where('status', 'active')->orderByDesc('starts_on')->first();
         $monthStart = $runningMonth?->starts_on ?? now()->startOfMonth();
         $monthEnd = $runningMonth?->ends_on ?? now()->endOfMonth();

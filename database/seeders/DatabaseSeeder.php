@@ -21,7 +21,7 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        User::factory()->create(['name' => 'Super Admin', 'email' => 'admin@mess.local']);
+        User::factory()->create(['name' => 'Super Admin', 'email' => 'admin@gmail.com']);
         $members = collect([
             ['name' => 'Arif Hossain', 'username' => 'arif', 'phone' => '01711-000001', 'role' => 'manager'],
             ['name' => 'Nusrat Jahan', 'username' => 'nusrat', 'phone' => '01711-000002', 'role' => 'member'],

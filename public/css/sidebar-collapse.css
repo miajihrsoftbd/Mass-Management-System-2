@@ -1,0 +1,82 @@
+/* Fixed, scrollable dashboard navigation with an icon-only collapsed state. */
+html,
+body { max-width: 100%; overflow-x: hidden; }
+
+.main { min-width: 0; overflow-x: hidden; }
+
+.sidebar {
+    z-index: 20;
+    background: #fff;
+    box-shadow: 6px 0 24px rgba(75, 50, 25, .12);
+    overflow: hidden;
+    scrollbar-width: none;
+    transition: width .22s ease, padding .22s ease, box-shadow .22s ease;
+}
+
+.sidebar::-webkit-scrollbar { display: none; }
+
+.sidebar-toggle {
+    position: absolute;
+    z-index: 2;
+    top: 16px;
+    right: 16px;
+    width: 29px;
+    height: 29px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #f3dfcd;
+    border-radius: 50%;
+    background: #fff;
+    color: #ff8b22;
+    box-shadow: 0 4px 12px #56381718;
+    cursor: pointer;
+    font-size: 16px;
+    line-height: 1;
+}
+
+.sidebar-toggle:hover { background: #fff4ea; }
+.sidebar > *:not(.sidebar-toggle) { transition: opacity .16s ease; }
+
+.layout-collapsed .sidebar { width: 76px; padding-left: 10px; padding-right: 10px; }
+.layout-collapsed .main { margin-left: 76px; }
+.layout-collapsed .brand { justify-content: center; padding-left: 0; padding-right: 0; }
+.layout-collapsed .brand div,
+.layout-collapsed .profile div,
+.layout-collapsed .profile > span,
+.layout-collapsed nav p,
+.layout-collapsed nav a span,
+.layout-collapsed nav a em,
+.layout-collapsed nav .nav-disabled span,
+.layout-collapsed .side-bottom { display: none; }
+.layout-collapsed .profile { justify-content: center; padding: 8px 4px; border: 0; }
+.layout-collapsed nav a,
+.layout-collapsed nav .nav-disabled { justify-content: center; gap: 0; padding: 13px 7px; font-size: 17px; }
+.layout-collapsed .logout-button { text-align: center; padding: 13px 4px; }
+
+@media (max-width: 750px) {
+    .sidebar { width: 65px; padding: 18px 8px; }
+    .main { margin-left: 65px; }
+    .layout-collapsed .sidebar { width: 65px; padding: 18px 8px; }
+    .layout-collapsed .main { margin-left: 65px; }
+    .layout-expanded .sidebar { width: 250px; padding: 25px 17px; }
+    .layout-expanded .main { margin-left: 250px; }
+    .modules-main .topbar { min-width: 0; }
+    .modules-main .top-actions { min-width: 0; max-width: 100%; flex-wrap: wrap; }
+    .layout-expanded .brand { justify-content: flex-start; padding: 0 12px 29px; }
+    .layout-expanded .brand div,
+    .layout-expanded .profile div,
+    .layout-expanded .profile > span,
+    .layout-expanded nav p,
+    .layout-expanded nav a span,
+    .layout-expanded nav a em,
+    .layout-expanded nav .nav-disabled span,
+    .layout-expanded .side-bottom { display: initial; }
+    .layout-expanded .profile { justify-content: flex-start; padding: 10px; border: 1px solid var(--line); }
+    .layout-expanded nav a,
+    .layout-expanded nav .nav-disabled { justify-content: flex-start; gap: 13px; padding: 12px 13px; font-size: 12px; }
+    .layout-expanded .logout-button { text-align: left; padding: 10px 11px; }
+    .sidebar-toggle { top: 16px; right: 16px; }
+}
+
+.layout-expanded .sidebar nav a { font-size: 14px; }
+.layout-expanded .sidebar nav p { font-size: 11px; }

@@ -1,0 +1,8 @@
+.daily-entry-card>.module-card-head .eyebrow{display:none}
+.daily-entry-card .daily-history-panel{display:none!important;margin:0;padding:0;border:0;background:transparent;box-shadow:none}
+.daily-entry-card .daily-history-panel.is-active{display:block!important}
+.daily-entry-card .daily-history-panel .daily-panel-switch{margin-bottom:12px}
+.daily-entry-card .daily-history-panel .inline-update.is-hidden{display:none}
+.daily-entry-card .daily-history-panel .history-actions{justify-content:flex-start}
+.daily-entry-card .is-hidden{display:none!important}
+.daily-entry-card .history-actions .edit-meal-button + .edit-meal-button{display:none}

@@ -8,12 +8,15 @@
     <link rel="stylesheet" href="{{ asset('css/elegant-demo.css') }}">
     <link rel="stylesheet" href="{{ asset('css/dashboard-modules.css') }}">
     <link rel="stylesheet" href="{{ asset('css/dashboard-emphasis.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/sidebar-collapse.css') }}">
 </head>
 <body>
+@include('partials.sidebar', ['activeMenu' => 'dashboard'])
 <aside class="sidebar">
+    <button class="sidebar-toggle" id="sidebar-toggle" type="button" aria-label="Collapse sidebar" aria-expanded="true" title="Collapse sidebar"><span aria-hidden="true">&#9776;</span></button>
     <div class="brand"><img src="{{ asset('assets/mess-logo.png') }}" alt="MessMate"><div><strong>MessMate</strong><small>Management Suite</small></div></div>
     <div class="profile"><img src="{{ asset('assets/profile.jpg') }}" alt=""><div><b>{{ auth()->user()->name }}</b><small>{{ str_replace('_', ' ', ucfirst(auth()->user()->role ?? 'member')) }}</small></div><span>⌄</span></div>
-    <nav><p>MAIN MENU</p><a class="active" href="{{ route('dashboard') }}">◈ <span>Dashboard</span></a><a href="#member-sidebar">♙ <span>Members</span><em>{{ $totalMembers }}</em></a><a href="#meal-menu">▦ <span>Meal Menu</span></a><a href="#today-bazar">🛒 <span>Today's Bazar</span></a><a href="#financial-summary">৳ <span>Financial Summary</span></a><p>UPDATES</p><a href="#notices">▣ <span>Notices & Events</span></a></nav>
+    <nav><p>MAIN MENU</p><a class="active" href="{{ route('dashboard') }}">◈ <span>Dashboard</span></a><a href="#member-sidebar">♙ <span>Members</span><em>{{ $totalMembers }}</em></a><a href="{{ route('daily-meals') }}">▦ <span>Daily Meals</span></a><a href="#meal-menu">☰ <span>Meal Menu</span></a><a href="{{ route('bazars') }}">🛒 <span>Today's Bazar</span></a><a href="#financial-summary">৳ <span>Financial Summary</span></a><p>REPORTS</p><a href="{{ route('monthly-reports') }}">¤ <span>Monthly Report</span></a><p>UPDATES</p><a href="#notices">▣ <span>Notices & Events</span></a></nav>
     <div class="side-bottom"><form method="POST" action="{{ route('logout') }}" class="logout-form">@csrf<button class="logout-button" type="submit">↪ <span>Log out</span></button></form><div class="help">?<div><b>Need help?</b><small>View documentation</small></div>→</div><div class="version">MessMate v1.0.0 <span>● Online</span></div></div>
 </aside>
 
@@ -81,6 +84,25 @@
     <footer class="modules-footer">© {{ now()->year }} MessMate <span>Running month · {{ $runningMonth?->name ?? $monthStart->format('F Y') }}</span></footer>
 </main>
 <script>
+    const sidebar = document.querySelector('.sidebar');
+    const sidebarToggle = document.getElementById('sidebar-toggle');
+    const isSmallScreen = () => window.matchMedia('(max-width: 750px)').matches;
+    const setSidebarState = (expanded) => {
+        document.body.classList.toggle('layout-expanded', expanded);
+        document.body.classList.toggle('layout-collapsed', !expanded);
+        sidebarToggle.setAttribute('aria-expanded', String(expanded));
+        sidebarToggle.setAttribute('aria-label', expanded ? 'Collapse sidebar' : 'Expand sidebar');
+        sidebarToggle.title = expanded ? 'Collapse sidebar' : 'Expand sidebar';
+        sidebarToggle.querySelector('span').innerHTML = expanded ? '&#9776;' : '&#8250;';
+        localStorage.setItem(isSmallScreen() ? 'messmate-sidebar-expanded-mobile' : 'messmate-sidebar-expanded-desktop', expanded ? '1' : '0');
+    };
+    const sidebarStorageKey = isSmallScreen() ? 'messmate-sidebar-expanded-mobile' : 'messmate-sidebar-expanded-desktop';
+    const savedSidebarState = localStorage.getItem(sidebarStorageKey);
+    setSidebarState(savedSidebarState === null ? !isSmallScreen() : savedSidebarState === '1');
+    sidebarToggle.addEventListener('click', () => setSidebarState(!document.body.classList.contains('layout-expanded')));
+    window.addEventListener('resize', () => {
+        if (isSmallScreen() && !document.body.classList.contains('layout-expanded')) setSidebarState(false);
+    });
     const liveTime = document.getElementById('live-time');
     const updateClock = () => { liveTime.textContent = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Dhaka', hour: 'numeric', minute: '2-digit', second: '2-digit', hour12: true }).format(new Date()); };
     updateClock(); setInterval(updateClock, 1000);

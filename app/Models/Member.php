@@ -10,4 +10,5 @@ class Member extends Model
 
     public function meals(): HasMany { return $this->hasMany(Meal::class); }
     public function deposits(): HasMany { return $this->hasMany(Deposit::class); }
+    public function documents(): HasMany { return $this->hasMany(MemberDocument::class); }
 }
