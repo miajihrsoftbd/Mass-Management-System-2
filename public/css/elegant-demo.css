@@ -32,9 +32,13 @@ nav em{background:#fff;color:#ff8b22}
 .stat-period{display:block;color:#aaa7a1;font-size:10px;margin-top:2px}
 .form-error{position:fixed;right:24px;top:20px;z-index:6;background:#fff0ed;color:#bd4336;border:1px solid #f4c7bf;border-radius:9px;padding:12px 16px;box-shadow:0 8px 20px #56381712}
 nav .nav-disabled{display:flex;align-items:center;gap:13px;color:#b4b2b0;padding:10px 11px;margin:2px 0;font-size:12px;cursor:not-allowed}
+.logout-form{margin:6px 0 14px}
+.logout-button{width:100%;border:0;background:transparent;color:#ff8b22;text-align:left;padding:10px 11px;border-radius:7px;font:500 12px 'IBM Plex Sans','DM Sans',sans-serif;cursor:pointer}
+.logout-button:hover{background:#fff2e6}
+.logout-button span{margin-left:10px}
 body.dark-mode{background:#171821;color:#eeeef5;--ink:#eeeef5;--muted:#aaaabb;--line:#343542}
 body.dark-mode .sidebar,body.dark-mode .brand,body.dark-mode .profile,body.dark-mode nav,body.dark-mode .card,body.dark-mode .stat,body.dark-mode .welcome,body.dark-mode .quick{background:#22232e;border-color:#343542;color:#eeeef5}
 body.dark-mode .manager{background:#292a37;border-color:#3a3b49}
 body.dark-mode .donut:before{background:#22232e}
 body.dark-mode input,body.dark-mode select{background:#292a37;color:#eeeef5;border-color:#414250}
-@media(max-width:750px){.sidebar{padding:18px 8px}.brand{background:transparent;padding:0 7px 25px}.profile,nav{background:transparent}.main{background:#fff4ea}nav .nav-disabled span{display:none}body.dark-mode .main{background:#171821}}
+@media(max-width:750px){.sidebar{padding:18px 8px}.brand{background:transparent;padding:0 7px 25px}.profile,nav{background:transparent}.main{background:#fff4ea}nav .nav-disabled span,.logout-button span{display:none}.logout-button{text-align:center;padding:13px 4px}body.dark-mode .main{background:#171821}}

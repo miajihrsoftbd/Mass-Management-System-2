@@ -1,0 +1,23 @@
+.auth-page{display:grid;place-items:center;padding:32px 18px;background:#fff4ea}
+.auth-shell{width:min(865px,100%);height:min(505px,calc(100vh - 64px));min-height:460px;grid-template-columns:1fr 1fr;padding:0;background:#fff;border-radius:2px;overflow:hidden;box-shadow:0 2px 7px #25243a30}
+.auth-art{order:1;min-height:0;height:100%;border-radius:0;padding:35px 45px;background:#ff8b22;justify-content:flex-end}
+.auth-art>img{display:none}
+.auth-art .art-copy{margin:0;align-self:flex-start}
+.auth-art .art-copy h1{font:600 23px/1.32 Poppins,sans-serif;margin:0}
+.auth-art .art-copy>span,.auth-art .art-copy p,.auth-art .art-footer{display:none}
+.auth-art .orb-one{width:300px;height:300px;top:-135px;left:-160px;background:#ffbd73aa}
+.auth-art .orb-two{width:360px;height:360px;top:-220px;left:38%;right:auto;background:#f4770c55}
+.auth-art:after{content:"";position:absolute;width:90px;height:90px;right:58px;bottom:58px;border-radius:50%;background:#ffbd7366}
+.auth-content{order:2;position:relative;padding:36px 34px;background:#fff}
+.auth-card{width:min(100%,298px);padding:0;border:0;border-radius:0;box-shadow:none}
+.auth-mark{position:absolute;left:20px;top:18px;margin:0;font-size:12px}
+.auth-mark img{width:22px;height:22px}
+.auth-eyebrow,.auth-subtitle{display:none}
+.auth-mark{font-size:14px}
+.auth-card h2{font:600 27px Poppins,sans-serif;text-align:center;margin:0 0 20px;color:#171727}
+.auth-form>label:not(.remember){font-size:17px;font-weight:400;color:#5e6074;margin-bottom:10px}
+.auth-form>input{height:56px;background:#f6f6f6;border:1px solid #e1e1e1;border-radius:30px;margin-bottom:20px;padding:0 20px;font-size:18px}
+.remember{font-size:15px;margin:0 0 18px}
+.auth-submit{height:50px;border-radius:26px;box-shadow:none;font-size:16px}
+.auth-error,.auth-success{font-size:14px;padding:11px 12px;margin-bottom:14px}
+@media(max-width:700px){.auth-page{padding:15px}.auth-shell{width:min(430px,100%);height:auto;min-height:0;grid-template-columns:1fr}.auth-content{order:2;min-height:420px;padding:65px 25px 32px}.auth-mark{top:18px;left:18px}.auth-art{order:1;height:155px;min-height:155px;padding:18px 26px}.auth-art .art-copy h1{font-size:21px}.auth-art .orb-one{width:220px;height:220px;top:-130px;left:-140px}.auth-art .orb-two{width:200px;height:200px;top:-130px;left:55%}.auth-art:after{width:55px;height:55px;right:30px;bottom:26px}}
