@@ -1,0 +1,40 @@
+/* Elegant dashboard demo palette and sidebar treatment */
+:root{--ink:#25243a;--muted:#858595;--line:#f0ece8;--purple:#ff8b22;--green:#20c997;--soft:#fff4ea}
+body{background:#fff4ea;font-family:'IBM Plex Sans','DM Sans',sans-serif}
+.sidebar{background:transparent;border:0;padding:25px 17px 25px 25px}
+.brand{background:#fff;border-radius:13px 13px 0 0;padding:18px 14px 22px}
+.brand img{width:34px;height:34px}
+.brand strong{font-family:Poppins,'Plus Jakarta Sans',sans-serif}
+.profile{background:#fff;border:0;border-radius:0 0 13px 13px;margin:0 0 18px;padding:5px 14px 17px}
+nav{background:#fff;border-radius:0 0 13px 13px;padding:0 10px 15px}
+nav p{display:none}
+nav a{border-radius:6px;font-size:12px;padding:10px 11px;margin:2px 0}
+nav a.active,nav a:hover{background:#ff8b22;color:#fff}
+nav em{background:#fff;color:#ff8b22}
+.side-bottom{padding:0 10px}
+.help{background:#fff2e6;color:#ff8b22}
+.welcome{background:#fff;border:1px solid #f3ece5;color:var(--ink);box-shadow:0 4px 20px #b67a3910}
+.welcome .eyebrow{color:#ff8b22;opacity:1}
+.welcome p{color:var(--muted);opacity:1}
+.manager{background:#fff8f1;border-color:#f3e6d8}
+.manager small{color:var(--muted);opacity:1}
+.badge{background:#e4f8ef;color:#20a779}
+.stat,.card{border-color:#f3eee9;box-shadow:0 3px 16px #56381708}
+.stat-icon.purple{background:#fff0df;color:#ff8b22}
+.stat-icon.orange{background:#ff8b22;color:#fff}
+.button{background:#ff8b22}
+.button:hover{background:#ec7610}
+.link,.positive{color:#ff8b22}
+.donut{background:conic-gradient(#ff8b22 0 38%,#20c997 38% 60%,#63c7d5 60% 72%,#fa526b 72% 100%)}
+.meal-row{border-color:#f3eee9}
+.rate-up,.ready{color:#20a779}
+.quick{background:#fff;border-color:#f3eee9}
+.stat-period{display:block;color:#aaa7a1;font-size:10px;margin-top:2px}
+.form-error{position:fixed;right:24px;top:20px;z-index:6;background:#fff0ed;color:#bd4336;border:1px solid #f4c7bf;border-radius:9px;padding:12px 16px;box-shadow:0 8px 20px #56381712}
+nav .nav-disabled{display:flex;align-items:center;gap:13px;color:#b4b2b0;padding:10px 11px;margin:2px 0;font-size:12px;cursor:not-allowed}
+body.dark-mode{background:#171821;color:#eeeef5;--ink:#eeeef5;--muted:#aaaabb;--line:#343542}
+body.dark-mode .sidebar,body.dark-mode .brand,body.dark-mode .profile,body.dark-mode nav,body.dark-mode .card,body.dark-mode .stat,body.dark-mode .welcome,body.dark-mode .quick{background:#22232e;border-color:#343542;color:#eeeef5}
+body.dark-mode .manager{background:#292a37;border-color:#3a3b49}
+body.dark-mode .donut:before{background:#22232e}
+body.dark-mode input,body.dark-mode select{background:#292a37;color:#eeeef5;border-color:#414250}
+@media(max-width:750px){.sidebar{padding:18px 8px}.brand{background:transparent;padding:0 7px 25px}.profile,nav{background:transparent}.main{background:#fff4ea}nav .nav-disabled span{display:none}body.dark-mode .main{background:#171821}}
