@@ -1,9 +1,11 @@
+@php($brand = \App\Models\SystemSetting::branding())
 <!doctype html>
 <html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Sign in · MessMate</title>
+    <title>Sign in · {{ $brand['mess_name'] }}</title>
+    <link rel="icon" href="{{ $brand['favicon_url'] }}">
     <link rel="stylesheet" href="{{ asset('css/elegant-demo.css') }}">
     <link rel="stylesheet" href="{{ asset('css/auth.css') }}">
     <link rel="stylesheet" href="{{ asset('css/auth-compact.css') }}">
@@ -16,7 +18,7 @@
         </section>
         <section class="auth-content">
             <div class="auth-card">
-                <div class="auth-mark"><img src="{{ asset('assets/mess-logo.png') }}" alt=""><span>MessMate</span></div>
+                <div class="auth-mark"><img src="{{ $brand['logo_url'] }}" alt="{{ $brand['mess_name'] }}"><span>{{ $brand['mess_name'] }}</span></div>
                 <h2>Login</h2>
 
                 @if (session('success'))<div class="auth-success" role="status">{{ session('success') }}</div>@endif

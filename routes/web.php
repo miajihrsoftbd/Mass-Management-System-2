@@ -48,10 +48,16 @@ Route::middleware('auth')->group(function () {
         Route::post('/admin/users', [UserManagementController::class, 'store'])->name('admin.users.store');
         Route::patch('/admin/users/{user}/toggle', [UserManagementController::class, 'toggle'])->name('admin.users.toggle');
         Route::patch('/admin/users/{user}/password', [UserManagementController::class, 'resetPassword'])->name('admin.users.password');
+        Route::get('/admin/roles', [AdminModuleController::class, 'roles'])->name('admin.roles');
+        Route::patch('/admin/roles/{user}', [AdminModuleController::class, 'updateRole'])->name('admin.roles.update');
         Route::get('/admin/activity-logs', [AdminModuleController::class, 'logs'])->name('admin.logs');
-        Route::post('/admin/notices', [AdminModuleController::class, 'storeNotice'])->name('admin.notices.store');
+        Route::get('/admin/settings', [AdminModuleController::class, 'settings'])->name('admin.settings');
+        Route::post('/admin/settings', [AdminModuleController::class, 'updateSettings'])->name('admin.settings.update');
     });
     Route::middleware('role:super_admin,manager')->group(function () {
+        Route::post('/admin/notices', [AdminModuleController::class, 'storeNotice'])->name('admin.notices.store');
+        Route::patch('/admin/notices/{notice}', [AdminModuleController::class, 'updateNotice'])->name('admin.notices.update');
+        Route::delete('/admin/notices/{notice}', [AdminModuleController::class, 'destroyNotice'])->name('admin.notices.destroy');
         Route::get('/financial-management', [FinancialModuleController::class, 'index'])->name('financial.index');
         Route::post('/financial-management/bua', [FinancialModuleController::class, 'storeBua'])->name('financial.bua.store');
         Route::post('/financial-management/expenses', [FinancialModuleController::class, 'storeExpense'])->name('financial.expenses.store');

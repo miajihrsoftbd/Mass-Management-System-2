@@ -49,8 +49,12 @@ class DashboardController extends Controller
         $mealSchedules = MealSchedule::where('is_published', true)
             ->whereBetween('scheduled_for', [today()->toDateString(), today()->addDays(7)->toDateString()])
             ->orderBy('scheduled_for')->orderBy('serving_time')->get();
-        $notices = Notice::whereIn('publisher_role', ['super_admin', 'manager'])
-            ->where('published_at', '<=', now())->latest('published_at')->get()->groupBy('publisher_role');
+        $latestNotice = Notice::where('type', 'notice')
+            ->where('published_at', '<=', now())->latest('published_at')->first();
+        $latestEvent = Notice::where('type', 'event')
+            ->where('published_at', '<=', now())->latest('published_at')->first();
+        $latestManagerMessage = Notice::where('type', 'manager_message')
+            ->where('published_at', '<=', now())->latest('published_at')->first();
         $manager = $runningMonth?->manager ?? Member::where('status', 'active')->where('role', 'manager')->orderBy('name')->first();
         $totalMealCost = $members->sum('meal_cost');
 
@@ -62,7 +66,7 @@ class DashboardController extends Controller
             'mealSchedules' => $mealSchedules, 'todayDinner' => $mealSchedules->first(fn ($item) => $item->scheduled_for->isToday() && $item->meal_type === 'Dinner'),
             'tomorrowLunch' => $mealSchedules->first(fn ($item) => $item->scheduled_for->isTomorrow() && $item->meal_type === 'Lunch'),
             'tomorrowDinner' => $mealSchedules->first(fn ($item) => $item->scheduled_for->isTomorrow() && $item->meal_type === 'Dinner'),
-            'notices' => $notices, 'totalMembers' => $members->count(), 'totalMeals' => $totalMeals,
+            'latestNotice' => $latestNotice, 'latestEvent' => $latestEvent, 'latestManagerMessage' => $latestManagerMessage, 'totalMembers' => $members->count(), 'totalMeals' => $totalMeals,
             'totalMealCost' => $totalMealCost, 'totalBazar' => $totalBazar, 'totalDeposit' => $totalDeposit,
             'totalExpense' => $totalExpense, 'totalDue' => $members->sum('due_amount'),
             'availableBalance' => $totalDeposit - $totalMealCost - $totalExpense, 'mealRate' => $mealRate,
