@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-#[Fillable(['name', 'email', 'username', 'role', 'password', 'member_id', 'status'])]
+#[Fillable(['name', 'email', 'username', 'role', 'permissions', 'password', 'member_id', 'status'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
@@ -26,6 +26,41 @@ class User extends Authenticatable
     public function isManager(): bool { return $this->role === 'manager'; }
     public function isMember(): bool { return $this->role === 'member'; }
 
+    public static function availablePermissions(): array
+    {
+        return [
+            'dashboard' => 'Dashboard',
+            'monthly_reports' => 'Monthly Report',
+            'daily_meals' => 'Daily Meal Management',
+            'bazars' => 'Bazar Management',
+            'financial' => 'Financial Management',
+            'members' => 'Member Management',
+            'messages' => 'Messages',
+            'notices' => 'Notice & Events',
+            'user_management' => 'User Management',
+            'activity_logs' => 'Activity Logs',
+            'settings' => 'Settings',
+        ];
+    }
+
+    public static function defaultPermissionsForRole(string $role): array
+    {
+        return match ($role) {
+            'super_admin' => array_keys(static::availablePermissions()),
+            'manager' => ['dashboard', 'monthly_reports', 'daily_meals', 'bazars', 'financial', 'members', 'messages', 'notices'],
+            default => ['dashboard', 'messages', 'notices'],
+        };
+    }
+
+    public function hasPermission(string $permission): bool
+    {
+        $assigned = is_array($this->permissions)
+            ? $this->permissions
+            : static::defaultPermissionsForRole($this->role ?? 'member');
+
+        return in_array($permission, $assigned, true);
+    }
+
     /**
      * Get the attributes that should be cast.
      *
@@ -36,6 +71,7 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'permissions' => 'array',
         ];
     }
 }

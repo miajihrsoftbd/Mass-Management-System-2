@@ -46,8 +46,10 @@ Route::middleware('auth')->group(function () {
     Route::middleware('role:super_admin')->group(function () {
         Route::get('/admin/users', [UserManagementController::class, 'index'])->name('admin.users');
         Route::post('/admin/users', [UserManagementController::class, 'store'])->name('admin.users.store');
+        Route::patch('/admin/users/{user}', [UserManagementController::class, 'update'])->name('admin.users.update');
         Route::patch('/admin/users/{user}/toggle', [UserManagementController::class, 'toggle'])->name('admin.users.toggle');
         Route::patch('/admin/users/{user}/password', [UserManagementController::class, 'resetPassword'])->name('admin.users.password');
+        Route::delete('/admin/users/{user}', [UserManagementController::class, 'destroy'])->name('admin.users.destroy');
         Route::get('/admin/roles', [AdminModuleController::class, 'roles'])->name('admin.roles');
         Route::patch('/admin/roles/{user}', [AdminModuleController::class, 'updateRole'])->name('admin.roles.update');
         Route::get('/admin/activity-logs', [AdminModuleController::class, 'logs'])->name('admin.logs');
